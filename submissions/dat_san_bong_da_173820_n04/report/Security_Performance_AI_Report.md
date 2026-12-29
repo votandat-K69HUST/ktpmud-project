@@ -41,7 +41,7 @@ Hệ thống tách rõ 2 vai trò `CLIENT` (Khách đặt sân) và `PITCH_OWNER
 
 ### 2.1. Các kỹ thuật tối ưu đã áp dụng
 1. **Code-Splitting theo route (`React.lazy` + `Suspense`):** Tách riêng từng trang Admin/Player và đặc biệt tách thư viện bản đồ Leaflet (`MapSearch`) khỏi bundle chính để trang chủ & luồng đặt sân tải nhanh tức thì.
-2. **Zero-Server Network Latency (`localMockAdapter`):** Mọi thao tác đọc/ghi trong chế độ GitHub Pages xử lý trực tiếp trên bộ nhớ + `localStorage`, loại bỏ hoàn toàn độ trễ cold-start của server miễn phí.
+2. **Tối ưu độ trễ API vùng Singapore (Vercel `sin1` + Neon `ap-southeast-1`):** Triển khai đồng bộ Express.js Serverless API và Neon PostgreSQL 16 tại cùng khu vực Singapore, tối ưu truy vấn `GET /player/venues/:id/availability` (giảm thời gian phản hồi thực tế từ `2396 ms` xuống `636 ms`).
 3. **Tìm kiếm không dấu phía Client (`normalizeSearchText`):** Lọc ngay trên dữ liệu đã tải với `useMemo`, không gây giật lag hay spam request khi gõ từ khóa.
 4. **Chuẩn hóa ngày địa phương (`yyyy-MM-dd`):** Sửa lỗi lệch ngày UTC trong khung `00:00–06:59` sáng Việt Nam ở cả `localMockAdapter` và 4 màn hình UI.
 
@@ -63,7 +63,7 @@ Hệ thống tách rõ 2 vai trò `CLIENT` (Khách đặt sân) và `PITCH_OWNER
 ## Phần 3. Đánh Giá Sử Dụng AI (Chương 9–10)
 
 ### 3.1. Công cụ & Phạm vi sử dụng AI
-- **Phạm vi AI hỗ trợ:** Gợi ý tối ưu code-splitting, xây dựng `localMockAdapter` cho mô hình Static SPA, thiết kế module Ghép kèo (`/#/match`), viết unit/integration test (`Vitest` + `@testing-library/react`), rà soát lỗi tương phản/UI và tổng hợp tài liệu.
+- **Phạm vi AI hỗ trợ:** Gợi ý tối ưu code-splitting, xây dựng bộ dữ liệu mẫu cục bộ (`localMockAdapter`) hỗ trợ kiểm thử tự động Frontend, thiết kế module Ghép kèo (`/#/match`), viết unit/integration test (`Vitest` + `@testing-library/react` + `Supertest`), rà soát lỗi tương phản/UI và tổng hợp tài liệu.
 - **Tỷ lệ kiểm soát của nhóm:** Mọi tính năng và bản sửa lỗi đều được nhóm tự chạy kiểm thử thực tế trên trình duyệt (`KTPMUD-demo`) và xác nhận bằng bộ 202 test tự động trước khi đưa vào bài nộp.
 
 ### 3.2. Giới hạn & Rủi ro của AI đã phát hiện trong dự án

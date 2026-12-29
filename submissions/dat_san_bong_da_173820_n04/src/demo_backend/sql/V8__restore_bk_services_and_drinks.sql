@@ -1,5 +1,5 @@
 -- =============================================================================
--- V8: Restore Bach Khoa services from GitHub Pages demo + add drink service
+-- V8: Restore Bach Khoa services + add drink service
 --     to all other active pitch complexes
 -- =============================================================================
 

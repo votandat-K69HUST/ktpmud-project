@@ -23,7 +23,7 @@ function makeConfig(
   } as InternalAxiosRequestConfig;
 }
 
-describe("localMockAdapter (GitHub Pages Zero-DB Engine)", () => {
+describe("localMockAdapter (Local Mock Data Engine)", () => {
   beforeEach(() => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-12-20T08:00:00.000Z"));

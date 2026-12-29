@@ -5,20 +5,21 @@
 
 ---
 
-## ADR-01: Bổ sung chế độ Dual-Mode (Static SPA GitHub Pages + Express/Neon Serverless) thay vì triển khai cụm Spring Boot Microservices nặng
+## ADR-01: Chọn kiến trúc Modular Full-Stack Serverless (React 19 + Vite 8 + Express.js Serverless trên Vercel + Neon PostgreSQL 16) thay vì cụm Spring Boot Microservices nặng hoặc Frontend thuần không CSDL
 
 - **Trạng thái:** Đã phê duyệt & triển khai (`Tuần 11 – Tuần 14`, commits `4001cda`, `66ef3fa`)
 - **Bối cảnh & Nguyên nhân thay đổi:**
-  - Thiết kế lý thuyết ban đầu đề xuất nhiều microservice Spring Boot + API Gateway + PostgreSQL riêng lẻ.
-  - Khi triển khai thực tế trong khuôn khổ đồ án sinh viên (không có hạ tầng cloud trả phí, cần demo ổn định 24/7 và người chấm cài chạy ≤ 15 phút trên máy sạch), kiến trúc microservices nhiều container gây chi phí vận hành cao, dễ lỗi môi trường Docker/JDK và cold-start chậm trên các gói free tier.
+  - Thiết kế lý thuyết ban đầu đề xuất cụm **Spring Boot + Spring Cloud Gateway + Redis + RabbitMQ + MinIO Microservices**. Khi triển khai thực tế trong khuôn khổ đồ án 15 tuần của nhóm 3 sinh viên (không có hạ tầng cloud trả phí, cần demo trực tuyến ổn định 24/7 và người chấm tái lập nhanh trên máy sạch), kiến trúc microservices nhiều container gây chi phí vận hành cao, dễ lỗi môi trường Docker/JDK và cold-start `30–60s` trên free tier.
+  - Ngược lại, phương án **Frontend thuần phía trình duyệt không có Backend/CSDL** không thể ép buộc kiểm tra phân quyền RBAC/Anti-IDOR ở server, không thể dùng ràng buộc vật lý `uq_booking_reserved_slot` chống đặt trùng lịch đồng thời và không đồng bộ dữ liệu đa thiết bị.
 - **Quyết định:**
-  - Xây dựng kiến trúc **Dual-Mode** dùng chung một Frontend React 19 + TypeScript + Vite 8:
-    1. **Static SPA (`VITE_USE_MOCK_DB=true` trên GitHub Pages):** Tầng `localMockAdapter.ts` mô phỏng đầy đủ hợp đồng REST API trên `localStorage`, chạy 24/7 không cần cài DB, cài và test máy sạch trong < 5 phút.
-    2. **Live Full-Stack (`VITE_USE_MOCK_DB=false` trên Vercel + Neon PostgreSQL 16):** Backend Express.js Serverless (`src/demo_backend/`) kết nối trực tiếp PostgreSQL 16 trên Neon với 10 bản migration (`V1`–`V10`), JWT thực thụ và đồng bộ đa người dùng theo thời gian thực.
+  - Chọn kiến trúc **Modular Full-Stack Serverless**:
+    1. **Frontend SPA (`src/frontend/`):** React 19 + TypeScript 5 + Vite 8 triển khai trên **Vercel** (`https://soccer-booker-live.vercel.app/#/`).
+    2. **Backend API (`src/demo_backend/`):** **Express.js 4 Serverless API** triển khai trên **Vercel Singapore (`sin1`)**, kết nối trực tiếp **Neon PostgreSQL 16** (`ap-southeast-1`, SSL required) với 10 bản migration (`V1`–`V10`), xác thực JWT, phân quyền RBAC/Anti-IDOR và Partial Unique Index `uq_booking_reserved_slot`.
+    3. **Hỗ trợ xem trước & kiểm thử cục bộ:** Giữ tầng `localMockAdapter.ts` (bật mặc định trong `src/frontend/.env.example`) để phục vụ bộ 212 unit/integration tests Frontend và giúp máy sạch chưa cài PostgreSQL có thể xem trước UI trong `< 5 phút`.
 - **Tác động:**
   - *Phạm vi:* Loại bỏ module Giải đấu/BXH (Nhánh 3) khỏi MVP để tập trung làm sâu Nhánh 1, 2, 4 và Ghép kèo.
-  - *Tiến độ & Chất lượng:* Rút ngắn thời gian triển khai CI/CD, đạt `212/212` test Frontend (`26` file) và `9/9` test Backend (`2` file) = **`221/221` test cases PASS 100%** (bao gồm test tranh chấp 10 request đồng thời trên DB thật và test bảo mật OWASP A05).
-- **Trade-off / Nợ kỹ thuật:** Phải duy trì đồng bộ hợp đồng API giữa `compat.routes.js` (Live DB) và `localMockAdapter.ts` (Static SPA). Nhóm kiểm soát bằng bộ test tự động ở cả 2 phía.
+  - *Tiến độ & Chất lượng:* Rút ngắn thời gian triển khai CI/CD, tối ưu độ trễ API vùng Singapore (`/availability` giảm `2396 ms → 636 ms`), đạt `212/212` test Frontend (`26` file) và `9/9` test Backend (`2` file) = **`221/221` test cases PASS 100%** (bao gồm test tranh chấp 10 request đồng thời trên DB thật và test bảo mật OWASP A05).
+- **Trade-off / Nợ kỹ thuật:** Cần duy trì đồng bộ hợp đồng REST API (`report/openapi.yaml`) giữa `compat.routes.js` (Production PostgreSQL) và `localMockAdapter.ts` (bộ mock test/xem trước cục bộ). Nhóm kiểm soát bằng bộ test tự động ở cả 2 phía.
 
 ---
 

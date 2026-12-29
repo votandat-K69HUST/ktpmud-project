@@ -12,28 +12,29 @@
 > **Thành viên phụ trách chính trả lời:** `173820_n04_tv1` (Nhóm trưởng / Kiến trúc & Backend)
 
 ### 1.1. Quyết định thiết kế then chốt được chọn
-Nhóm chọn **ADR-01 — Kiến trúc Dual-Mode dùng chung một Frontend React 19/Vite 8 kết nối song song 2 tầng dữ liệu**:
-1. **Chế độ Live Full-Stack (`VITE_USE_MOCK_DB=false`):** Backend Express Serverless (`src/demo_backend/`) kết nối trực tiếp **Neon PostgreSQL 16** (region Singapore `ap-southeast-1`, 10 bản migration `V1`–`V10`) triển khai trên **Vercel (`sin1`)**.
-2. **Chế độ Static SPA (`VITE_USE_MOCK_DB=true`):** Tầng `localMockAdapter.ts` mô phỏng đầy đủ cùng một hợp đồng REST API trên `localStorage`, triển khai tĩnh 24/7 trên **GitHub Pages** để người chấm cài và chạy máy sạch trong `< 5 phút` không cần cài Database/Docker.
+Nhóm chọn **ADR-01 — Kiến trúc Full-Stack Serverless dạng Modular (React 19 + Vite 8 SPA trên Vercel → Express.js 4 Serverless API trên Vercel Singapore `sin1` → Neon PostgreSQL 16 `ap-southeast-1`, Schema `V1–V10`)**:
+1. **Tầng Giao diện (Frontend):** React 19 + TypeScript 5 + Vite 8 triển khai trên **Vercel** (`https://soccer-booker-live.vercel.app/#/`), hỗ trợ code-splitting theo route (`React.lazy`) và tìm kiếm bản đồ GPS (Leaflet).
+2. **Tầng Nghiệp vụ & Dữ liệu (Backend + DB):** **Express.js 4 Serverless API** (`src/demo_backend/`) chạy trên **Vercel (`sin1`)** kết nối trực tiếp **Neon PostgreSQL 16** (`ap-southeast-1`, 10 bản migration `V1`–`V10`), đảm bảo xác thực JWT, phân quyền RBAC/Anti-IDOR ở phía server và chống đặt trùng lịch vật lý bằng Partial Unique Index `uq_booking_reserved_slot`.
+3. **Hỗ trợ xem trước & kiểm thử cục bộ:** Khi chạy `npm run dev` hoặc `npm test` trên máy sạch không có PostgreSQL, Frontend cung cấp sẵn `localMockAdapter.ts` (bật qua `src/frontend/.env.example`) để tái lập giao diện và chạy 212 unit/integration tests trong `< 5 phút`.
 
 ### 1.2. Các phương án thay thế đã xem xét và bị loại
 
 | Phương án thay thế (bị loại) | Tiêu chí loại cụ thể | Lý do loại dựa trên bằng chứng thực tế |
 |---|---|---|
-| **Phương án A (bị loại):** Triển khai cụm **Spring Boot Microservices + Spring Cloud Gateway + Docker Compose nhiều container** (thiết kế lý thuyết ban đầu ở Tuần 4–5). | **(1) Khả năng tái lập máy sạch `≤ 15 phút`** (yêu cầu học phần);<br>**(2) Độ ổn định demo trực tuyến 24/7 trên hạ tầng miễn phí**;<br>**(3) Tốc độ lặp & chi phí vận hành trong phạm vi đồ án 15 tuần.** | Hạ tầng JVM + nhiều container đòi hỏi cài JDK, Maven, Docker và tốn RAM cao khi chấm trên máy sạch; trên các gói cloud miễn phí, container Spring Boot thường bị *sleep/cold-start* `30–60s` hoặc hết hạn mức bộ nhớ, làm gián đoạn buổi demo trực tiếp và khảo sát người dùng thực tế. |
-| **Phương án B (bị loại):** **Chỉ làm Static SPA (`localStorage` thuần)**, bỏ hoàn toàn Backend và PostgreSQL thật. | **(1) Toàn vẹn dữ liệu & chống trùng lịch đồng thời ở tầng CSDL vật lý**;<br>**(2) Đồng bộ dữ liệu đa thiết bị thời gian thực.** | Nếu chỉ chạy `localStorage`, dữ liệu bị cô lập trong từng trình duyệt: không thể chứng minh ràng buộc chống double-booking vật lý bằng **Partial Unique Index** trên PostgreSQL, không thể demo 2 thiết bị khác nhau đặt cùng 1 ca theo thời gian thực, và không đáp ứng tiêu chí CSDL/API thực tế (Câu 7–9 Bài kiểm tra 3). |
+| **Phương án A (bị loại):** Triển khai cụm **Spring Boot + Spring Cloud Gateway + Redis + RabbitMQ + MinIO Microservices** (thiết kế lý thuyết ban đầu ở Tuần 4–5). | **(1) Phù hợp quy mô nhóm 3 sinh viên trong 15 tuần**;<br>**(2) Độ ổn định demo trực tuyến 24/7 trên hạ tầng miễn phí**;<br>**(3) Khả năng tái lập máy sạch `≤ 15 phút`.** | Kiến trúc microservices nhiều container đòi hỏi cài JDK, Maven, Docker, Redis, RabbitMQ, MinIO với cấu hình RAM lớn khi chấm trên máy sạch; trên các gói cloud miễn phí, container Spring Boot thường bị *sleep/cold-start* `30–60s` hoặc hết hạn mức bộ nhớ, làm gián đoạn buổi demo trực tiếp và khảo sát người dùng thực tế. |
+| **Phương án B (bị loại):** **Ứng dụng Frontend thuần không có Backend và Database** (lưu toàn bộ dữ liệu trên `localStorage` phía trình duyệt). | **(1) Bảo mật RBAC / Anti-IDOR ở phía server**;<br>**(2) Toàn vẹn dữ liệu & chống trùng lịch đồng thời ở tầng CSDL vật lý**;<br>**(3) Đồng bộ dữ liệu đa thiết bị thời gian thực.** | Frontend thuần không thể ép buộc kiểm tra quyền `PITCH_OWNER`/`ownerUserId` ở phía server, không thể dùng **Partial Unique Index (`uq_booking_reserved_slot`)** trên PostgreSQL để chặn race-condition khi nhiều người đặt cùng 1 khung giờ, và không thể demo 2 thiết bị khác nhau đặt sân theo thời gian thực. |
 
 ### 1.3. Đánh đổi (Trade-off) & Cơ chế kiểm soát
-- **Nợ kỹ thuật chấp nhận có chủ đích:** Phải duy trì đồng bộ hợp đồng REST API giữa 2 implementation (`src/demo_backend/src/routes/compat.routes.js` cho Live PostgreSQL và `src/frontend/src/shared/api/localMockAdapter.ts` cho Static SPA), đồng thời loại Nhánh 3 (Giải đấu/BXH) khỏi MVP để tập trung làm sâu Nhánh 1, 2, 4 và Ghép kèo.
+- **Nợ kỹ thuật chấp nhận có chủ đích:** Loại Nhánh 3 (Giải đấu/BXH) khỏi MVP để tập trung làm sâu Nhánh 1, 2, 4 và Ghép kèo; đồng thời giữ thêm bộ `localMockAdapter.ts` cho kiểm thử tự động Frontend và xem trước offline trên máy sạch nên cần giữ đồng bộ hợp đồng API với `compat.routes.js`.
 - **Cách kiểm soát:** Khóa hợp đồng API bằng đặc tả `report/openapi.yaml` (`12` endpoints) và bộ kiểm thử tích hợp ở cả 2 phía (`212` FE tests + `9` BE tests = `221/221` PASS 100%).
 
 ### 1.4. Minh chứng cụ thể trong PR #78
-- **Tài liệu quyết định kiến trúc:** `report/ADR.md` — Mục `## ADR-01` (dòng `8–21`), trình bày đầy đủ bối cảnh, quyết định, tác động và trade-off.
-- **Sơ đồ kiến trúc & hướng dẫn tái lập `< 5 phút`:** `README.md` — Mục `3. Kiến trúc & công nghệ` (sơ đồ Mermaid 2 chế độ) và Mục `4. Cài đặt & cách sử dụng`.
-- **Mã nguồn 2 tầng dữ liệu:**
-  - Static SPA Adapter: `src/frontend/src/shared/api/localMockAdapter.ts`
-  - Live Express Serverless + PostgreSQL: `src/demo_backend/api/index.js`, `src/demo_backend/src/routes/compat.routes.js`
+- **Tài liệu quyết định kiến trúc:** `report/ADR.md` — Mục `## ADR-01`, trình bày đầy đủ bối cảnh, quyết định, tác động và trade-off.
+- **Sơ đồ kiến trúc & hướng dẫn tái lập `< 5 phút`:** `README.md` — Mục `3. Kiến trúc & công nghệ` (sơ đồ Mermaid Full-Stack Vercel + Neon) và Mục `4. Hướng dẫn cài đặt, chạy và kiểm thử`.
+- **Mã nguồn kiến trúc Full-Stack:**
+  - Express Serverless API + PostgreSQL: `src/demo_backend/api/index.js`, `src/demo_backend/src/routes/compat.routes.js`, `src/demo_backend/src/routes/bookings.routes.js`
   - Ràng buộc chống double-booking vật lý ở tầng PostgreSQL: `src/demo_backend/sql/V1__soccer_booker_demo_schema.sql` (dòng `263`: `CREATE UNIQUE INDEX IF NOT EXISTS uq_booking_reserved_slot`)
+  - Bộ mock kiểm thử & xem trước cục bộ: `src/frontend/src/shared/api/localMockAdapter.ts`
 - **Kiểm chứng chống trùng lịch đồng thời trên DB thật:** `src/demo_backend/tests/api.test.js` (dòng `375`: `TC-BOOK-03: 10 concurrent booking requests on same slot -> exactly 1 succeeds (201), 9 fail (409)`).
 - **Lịch sử commit minh chứng trong PR #78:** `66ef3fa` (tích hợp Live DB Vercel + Neon), `92fae7b` (đồng bộ fix lịch CN/dịch vụ/ghi chú cọc trên cả 2 tầng), `2c636fe` (migration `V10` & trang Feedback), `196e498` (bản chốt cuối).
 

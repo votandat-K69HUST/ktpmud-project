@@ -2,7 +2,7 @@
 
 > **Sản phẩm:** Soccer Booker — Hệ thống đặt sân bóng đá trực tuyến & ghép kèo giao hữu khu vực Hà Nội  
 > **Case Study:** `CS-18` (`dat_san_bong_da`) — Học phần `ET3260 (KTPMUD)` — Nhóm `173820_n04` (`173820_n04_tv1`, `173820_n04_tv2`, `173820_n04_tv3`)  
-> **Phiên bản tài liệu:** `v1.0` (áp dụng cho cả bản **Live Full-Stack Vercel + Neon PostgreSQL** và bản **Static SPA GitHub Pages**)
+> **Phiên bản tài liệu:** `v1.0` (Full-Stack Web Application — **Vercel + Neon PostgreSQL 16**)
 
 ---
 
@@ -28,26 +28,26 @@ Soccer Booker số hóa toàn bộ quy trình tìm sân, xem khung giờ trống
 | **Chủ sân** | `PITCH_OWNER` | Toàn bộ quyền trải nghiệm của Khách đặt sân **cộng thêm Cổng Quản trị Chủ sân (`/#/admin`)**: thống kê doanh thu tách sân/dịch vụ/theo tháng, duyệt cọc & chốt hóa đơn phát sinh, quản lý lịch tuần & khóa ca bảo trì, xem & trả lời đánh giá/bình luận, quản lý cụm sân (ảnh/mô tả/STK), sân con, bảng giá theo ca, dịch vụ đi kèm và cài đặt tài khoản. |
 
 ### 1.1. Truy cập trực tuyến (khuyên dùng — không cần cài đặt)
-- **Bản Live Full-Stack (PostgreSQL thực thời gian thực — Vercel + Neon):**  
+- **Live Demo (Full-Stack PostgreSQL thực thời gian thực — Vercel + Neon):**  
   `https://soccer-booker-live.vercel.app/#/`  
   *(API Health check: `https://soccer-booker-api.vercel.app/api/v1/health`)*
-- **Bản Static SPA (GitHub Pages — chạy 100% trên trình duyệt bằng `localMockAdapter`):**  
-  `https://votandat-k69hust.github.io/KTPMUD-demo/#/`
 
 ### 1.2. Chạy cục bộ trên máy cá nhân (≤ 5 phút, yêu cầu Node.js `>= 20`)
 ```bash
-# 1. Vào thư mục mã nguồn Frontend
-cd submissions/dat_san_bong_da_173820_n04/src/frontend
+# 1. Vào thư mục gốc bài nộp
+cd submissions/dat_san_bong_da_173820_n04
 
-# 2. Tạo file cấu hình cục bộ (mặc định bật VITE_USE_MOCK_DB=true, không cần cài DB)
-cp .env.example .env
+# 2. Cài đặt toàn bộ phụ thuộc (Frontend + Backend)
+npm run install:all
 
-# 3. Cài đặt thư viện và khởi chạy
-npm install
+# 3. Xem trước giao diện cục bộ (mặc định dùng dữ liệu mẫu trong src/frontend/.env.example, không cần cài DB)
 npm run dev
 # Truy cập trình duyệt tại: http://localhost:5173/#/
+
+# (Tùy chọn Full-Stack) Chạy Backend Express + PostgreSQL khi cấu hình DATABASE_URL trong src/demo_backend/.env
+npm run dev:be
 ```
-*(Nếu muốn chạy bản Full-Stack cục bộ kết nối PostgreSQL, xem thêm hướng dẫn triển khai CSDL tại `report/DATABASE_DEPLOY_GUIDE.md` và cấu hình `VITE_USE_MOCK_DB=false` cùng `VITE_API_BASE_URL` trong `.env`.)*
+*(Để cấu hình kết nối PostgreSQL cục bộ hoặc Neon Cloud, xem thêm hướng dẫn tại `report/DATABASE_DEPLOY_GUIDE.md` và đặt `VITE_USE_MOCK_DB=false` cùng `VITE_API_BASE_URL` trong `src/frontend/.env`.)*
 
 ---
 
@@ -222,7 +222,7 @@ stateDiagram-v2
 | Không bấm được một số khung giờ trong ngày hôm nay | Khung giờ đã qua theo giờ Việt Nam (`UTC+7`) hoặc Chủ sân đã khóa bảo trì. | Chọn khung giờ muộn hơn trong ngày hoặc chuyển sang ngày kế tiếp. |
 | Truy cập `/#/admin` bị chuyển sang trang **`403 Forbidden`** | Đang đăng nhập bằng tài khoản vai trò `CLIENT` hoặc chưa đăng nhập. | Đăng xuất và đăng nhập bằng tài khoản `PITCH_OWNER` (`owner_bk@soccerbooker.vn` / `Demo@123`). |
 | Không thấy số điện thoại trong bài Ghép kèo (`/#/match`) | Cơ chế bảo mật ẩn SĐT với khách vãng lai chưa đăng nhập. | Đăng nhập tài khoản bất kỳ (`CLIENT` hoặc `PITCH_OWNER`) để xem đầy đủ SĐT. |
-| Muốn đặt lại dữ liệu mẫu về ban đầu (chế độ Static SPA) | Dữ liệu Static SPA được lưu trong `localStorage` của trình duyệt. | Mở DevTools (`F12`) → `Application` → `Local Storage` → xóa dữ liệu của trang và tải lại (`F5`). |
+| Muốn đặt lại dữ liệu mẫu về ban đầu (khi chạy xem trước cục bộ không DB) | Dữ liệu xem trước cục bộ được lưu trong `localStorage` của trình duyệt. | Mở DevTools (`F12`) → `Application` → `Local Storage` → xóa dữ liệu của trang và tải lại (`F5`). |
 
 ### 7.2. Phạm vi giới hạn của bản MVP (công khai minh bạch)
 - **Thanh toán tự động qua cổng ngân hàng / Webhook VNPay / VietQR động:** Nằm ngoài phạm vi MVP; hệ thống áp dụng quy trình đối soát bán tự động (giữ chỗ 4 giờ → hiển thị STK mẫu → khách báo cọc kèm ghi chú → chủ sân duyệt thủ công).
