@@ -15,6 +15,7 @@
   - **Slide thuyết trình & Báo cáo cuối kỳ (Google Drive):** https://drive.google.com/drive/folders/1CNjH0hA3zIGN702AUMsHAH8pNq6qsxrR
   - **Báo cáo cuối kỳ (bản nộp tĩnh ≤ 10 MB):** `report/Bao_cao_cuoi_ky_Nhom_04.docx` (`3.06 MB`)
   - **Slide thuyết trình (bản nộp tĩnh ≤ 10 MB — `43` trang):** `slides/Soccer_Booker_N04_LaTeX_HUST.pdf` (`5.55 MB`) và `slides/Soccer_Booker_N04_LaTeX_HUST.pptx` (`9.28 MB`)
+  - **Phiên bản & Tag chấm điểm:** `v1.0` *(sẽ được gắn tag trên commit nộp bài cuối cùng sau khi cập nhật liên kết draw.io công khai)*
 - **Tính năng chính của MVP (5 tính năng cốt lõi):**
   1. Xác thực & phân quyền (`CLIENT` / `PITCH_OWNER`): đăng ký, đăng nhập (có nút điền nhanh tài khoản Demo), quản lý hồ sơ, đổi mật khẩu và cách ly phiên làm việc theo tab.
   2. Tra cứu 10 cụm sân Hà Nội (15 sân con 5v5 / 7v7 / 11v11) theo từ khóa không dấu, quận/huyện và bản đồ GPS OpenStreetMap (Leaflet).
@@ -25,9 +26,9 @@
 ## 2. Phạm vi MVP
 | Trạng thái | Nội dung |
 |---|---|
-| ✅ Đã làm | Nhánh 1 (Auth/Profile/Password/Ví, đồng bộ Chủ sân dùng Trang chủ/Đặt sân/Ghép kèo như Client + cổng Quản lý sân riêng), Nhánh 2 (Tìm sân Hà Nội hiển thị ảnh & mô tả từ DB, Bản đồ GPS, Đặt sân giữ chỗ 4h chống trùng real-time, Lịch đầy đủ 7 ngày T2–CN, tự động khóa khung giờ đã qua theo giờ VN `UTC+7`, Báo cọc CK kèm ghi chú, Đánh giá & Bình luận, Hủy/Đổi lịch), Nhánh 4 (Cổng Chủ sân: quản lý & lưu ảnh/mô tả khu sân vào PostgreSQL, sân/giá/dịch vụ, khóa ca bảo trì, duyệt đơn & xem ghi chú cọc, chốt hóa đơn kèm dịch vụ đặt trước & phát sinh, trang Đánh giá & Phản hồi `/#/admin/feedback`, lịch tuần, thống kê tách riêng doanh thu sân/dịch vụ/từng dịch vụ & doanh thu theo tháng, chống IDOR `ownerUserId`, vá OWASP A05 `400 INVALID_ID`), Module Ghép kèo (`/#/match`, ẩn SĐT với khách chưa đăng nhập), Triển khai Live DB (`Vercel sin1 + Neon PostgreSQL V1–V10`), Quay **Video demo 5m21s**, Review chéo Nhóm 29 (`PR #59`), **Code Freeze**, Kiểm thử (`212/212` FE + `9/9` BE), Bộ hồ sơ cuối kỳ (`AI_USAGE.md`, `CONTRIBUTIONS.md`, `openapi.yaml`, `RTM.md`, `ADR.md`, `Survey_Report_Anonymized.md`, `ERD_Data_Dictionary.md`), Báo cáo Kiểm thử v1, Báo cáo Bảo mật–Hiệu năng–AI, Báo cáo cuối kỳ & Slide thuyết trình |
-| 🚧 Đang làm | Chốt mục bài học cá nhân & nộp Phiếu trả lời đánh giá cuối kỳ 10 câu (PDF) trên Microsoft Teams trước `20/12/2026` |
-| ⬜ Chưa làm | Bảo vệ trực tiếp trước giảng viên và trả lời câu hỏi phản biện (`PHAN_BIEN.md`, `22/12–25/12/2026`) |
+| ✅ Đã làm | Nhánh 1 (Auth/Profile/Password/Ví, đồng bộ Chủ sân dùng Trang chủ/Đặt sân/Ghép kèo như Client + cổng Quản lý sân riêng), Nhánh 2 (Tìm sân Hà Nội hiển thị ảnh & mô tả từ DB, Bản đồ GPS, Đặt sân giữ chỗ 4h chống trùng real-time, Lịch đầy đủ 7 ngày T2–CN, tự động khóa khung giờ đã qua theo giờ VN `UTC+7`, Báo cọc CK kèm ghi chú, Đánh giá & Bình luận, Hủy/Đổi lịch), Nhánh 4 (Cổng Chủ sân: quản lý & lưu ảnh/mô tả khu sân vào PostgreSQL, sân/giá/dịch vụ, khóa ca bảo trì, duyệt đơn & xem ghi chú cọc, chốt hóa đơn kèm dịch vụ đặt trước & phát sinh, trang Đánh giá & Phản hồi `/#/admin/feedback`, lịch tuần, thống kê tách riêng doanh thu sân/dịch vụ/từng dịch vụ & doanh thu theo tháng, chống IDOR `ownerUserId`, vá OWASP A05 `400 INVALID_ID`), Module Ghép kèo (`/#/match`, ẩn SĐT với khách chưa đăng nhập), Triển khai Live DB (`Vercel sin1 + Neon PostgreSQL V1–V10`), Quay **Video demo 5m21s**, Review chéo Nhóm 18 (`PR #64`) & Nhóm 29 (`PR #59`), **Code Freeze**, Kiểm thử (`212/212` FE + `9/9` BE = `221/221` PASS), Bộ hồ sơ cuối kỳ (`AI_USAGE.md`, `CONTRIBUTIONS.md`, `PHAN_BIEN.md`, `openapi.yaml`, `RTM.md`, `ADR.md`, `Survey_Report_Anonymized.md`, `ERD_Data_Dictionary.md`), Báo cáo Kiểm thử v1, Báo cáo Bảo mật–Hiệu năng–AI, Báo cáo cuối kỳ & Slide thuyết trình |
+| 🚧 Đang làm | Cập nhật liên kết draw.io công khai & hoàn thiện hồ sơ chuẩn Mức Đạt (`v1.0`) trước `05/01/2027` |
+| ⬜ Chưa làm | Bảo vệ trực tiếp trước giảng viên theo lịch Microsoft Teams |
 | 🚫 Ngoài phạm vi | Thanh toán tự động qua cổng ngân hàng/VNPay thật (dùng mô phỏng đối soát cọc chuyển khoản thủ công) và module Giải đấu/BXH |
 
 ## 3. Kiến trúc & công nghệ
@@ -45,36 +46,53 @@ flowchart LR
   - **Chế độ Live DB (`VITE_USE_MOCK_DB=false` trên Vercel + Neon):** `src/demo_backend/` kết nối trực tiếp PostgreSQL 16 trên Neon (region Singapore) với đầy đủ schema `V1`–`V10` (bao gồm `match_posts`, `owner_bk`, dịch vụ sân, `booking_services`, ảnh & mô tả khu sân `pitch_complexes.description`/`image_url`), JWT thực thụ và đồng bộ dữ liệu đa thiết bị theo thời gian thực.
   - **Chế độ Static SPA (`VITE_USE_MOCK_DB=true` trên GitHub Pages):** `src/frontend/src/shared/api/localMockAdapter.ts` nạp sẵn dữ liệu synthetic (10 cụm sân Hà Nội, 15 sân con, 6 ca chuẩn, tài khoản demo, đơn mẫu) vào `localStorage` để chạy 24/7 không cần backend.
 - **Cấu trúc thư mục bài nộp:**
-  - `AI_USAGE.md` & `CONTRIBUTIONS.md` — Khai báo sử dụng AI đầy đủ 8 mục và bảng phân công/bằng chứng đóng góp cá nhân
+  - `package.json` — bộ script chuẩn hóa chạy từ thư mục gốc bài nộp (`install:all`, `dev`, `dev:be`, `build`, `test`, `db:setup`)
+  - `AI_USAGE.md`, `CONTRIBUTIONS.md` & `PHAN_BIEN.md` — Khai báo sử dụng AI đầy đủ 4 mục chuẩn, bảng phân công/bằng chứng đóng góp cá nhân và hồ sơ trả lời phản biện (`✅ Hoàn thành`)
   - `src/frontend/` — mã nguồn React/Vite & bộ unit/integration tests (`26` file, `212` test cases)
   - `src/demo_backend/` — mã nguồn Express + `pg` Serverless API (`9` test tích hợp Vitest + Supertest) và bộ migration `sql/V1`–`V10`
   - `report/` — Báo cáo cuối kỳ (`Bao_cao_cuoi_ky_Nhom_04.docx`), Hướng dẫn sử dụng đầy đủ 2 vai trò (`Huong_dan_su_dung.md`), Báo cáo Review chéo đúng phân công (`ReviewCheo_N18.md`), Đặc tả API (`openapi.yaml`), Ma trận truy vết (`RTM.md`), Quyết định kiến trúc (`ADR.md`), ERD & Data Dictionary (`ERD_Data_Dictionary.md`), Báo cáo khảo sát ẩn danh (`Survey_Report_Anonymized.md`), thiết kế kỹ thuật (`demo_technical_design.md`), kế hoạch & báo cáo kiểm thử (`test_plan.md`, `Test_Report_v1.md`), báo cáo bảo mật–hiệu năng–AI (`Security_Performance_AI_Report.md`) và hướng dẫn triển khai CSDL (`DATABASE_DEPLOY_GUIDE.md`)
   - `slides/` — Slide thuyết trình (`Soccer_Booker_N04_LaTeX_HUST.pdf`, `Soccer_Booker_N04_LaTeX_HUST.pptx`)
 
-## 4. Cài đặt & cách sử dụng
-**Yêu cầu môi trường:** Node.js `>= 20` và `npm >= 10` (chạy chế độ Demo tĩnh không cần cài đặt Database hay Docker; thời gian cài đặt ≤ 5 phút).
+### 3.1. Sơ đồ hệ thống (draw.io)
+- Toàn bộ **13 sơ đồ** khớp hệ thống thực tế (1. C4 Level 1, 2. C4 Level 2 Dual-Mode, 3. FDD, 4. DFD Level 0 & 1, 5. Use Case tổng thể, 6. Use Case Client, 7. Use Case Pitch Owner, 8. ERD PostgreSQL V1–V10, 9. Domain Class, 10. Trạng thái đơn đặt sân, 11–13. Sequence Diagrams cho Đặt sân/Cọc, Ghép kèo/Tương tác, và Lịch/Doanh thu) được hợp nhất trong tệp 13 tab **`Soccer_Booker_N04_All_Diagrams.drawio`**.
+- **Liên kết xem trực tiếp trên web draw.io (công khai, không cần đăng nhập, đủ 13 tab):** https://viewer.diagrams.net/?nav=1&title=Soccer_Booker_N04_All_Diagrams.drawio#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fvotandat-K69HUST%2Fktpmud-project%2Fsubmit%2Fdat_san_bong_da-173820_n04%2Fsubmissions%2Fdat_san_bong_da_173820_n04%2Freport%2FSoccer_Booker_N04_All_Diagrams.drawio
+- **Tệp nguồn `.drawio` trong repo:** [`report/Soccer_Booker_N04_All_Diagrams.drawio`](report/Soccer_Booker_N04_All_Diagrams.drawio)
+
+## 4. Hướng dẫn cài đặt, chạy và kiểm thử
+**Điều kiện tiên quyết:** `Node.js >= 20` và `npm >= 10` (chạy chế độ Demo tĩnh không cần cài đặt Database hay Docker; thời gian cài đặt ≤ 5 phút).
+
+Tất cả lệnh cài đặt, chạy và kiểm thử được chuẩn hóa 1 lệnh từ **thư mục gốc bài nộp** (`submissions/dat_san_bong_da_173820_n04`):
 
 ```bash
-# 1. Di chuyển vào thư mục mã nguồn frontend
-cd submissions/dat_san_bong_da_173820_n04/src/frontend
+# 1. Di chuyển vào thư mục gốc bài nộp
+cd submissions/dat_san_bong_da_173820_n04
 
-# 2. Tạo file cấu hình cục bộ từ mẫu (đã bật sẵn VITE_USE_MOCK_DB=true)
-cp .env.example .env
+# 2. Cài đặt toàn bộ phụ thuộc (Frontend + Backend) bằng 1 lệnh
+npm run install:all
 
-# 3. Cài đặt thư viện & chạy ứng dụng cục bộ
-npm install
-npm run dev             # Mở http://localhost:5173/#/
+# 3. Chạy ứng dụng chính (Frontend Static SPA — mặc định bật VITE_USE_MOCK_DB=true)
+npm run dev             # Truy cập http://localhost:5173/#/
 
-# 4. Chạy bộ kiểm thử tự động & kiểm tra build production
+# (Tùy chọn) Chạy Backend Express + PostgreSQL khi cấu hình DATABASE_URL trong src/demo_backend/.env
+npm run dev:be
+
+# 4. Chạy toàn bộ 221/221 kiểm thử tự động (212 Frontend + 9 Backend) bằng 1 lệnh
 npm test
+
+# 5. Kiểm tra build production Frontend
 npm run build
 ```
 
-**Dữ liệu / tài khoản mẫu (100% synthetic — tất cả tài khoản Chủ sân đều sử dụng được giao diện Trang chủ, Đặt sân, Ghép kèo như Khách hàng và có thêm mục Quản lý sân `/#/admin`):**
-- **Chủ sân Bách Khoa (`PITCH_OWNER` — Cụm 1):** `owner_bk@soccerbooker.vn` / `Demo@123`
-- **Chủ sân 2 (`PITCH_OWNER` — Cụm 2–10):** `owner2@soccerbooker.vn` / `Demo@123`
-- **Khách hàng 1 (`CLIENT`):** `client@soccerbooker.vn` / `Demo@123`
-- **Khách hàng 2 (`CLIENT`):** `client2@soccerbooker.vn` / `Demo@123`
+**Dữ liệu giả lập đã seed sẵn (100% synthetic — Zero PII):**
+- **Tập dữ liệu sân & dịch vụ:** `10` cụm sân bóng khu vực Hà Nội, `15` sân con đủ loại hình `5` / `7` / `11` người, `6` khung giờ chuẩn mỗi ngày (`06:00–22:00`), danh sách dịch vụ đi kèm (`Nước suối / Trà đá`, `Thuê bóng`, `Thuê áo pít + bóng thi đấu`, `Thuê trọng tài`), cùng các đơn đặt sân mẫu, đánh giá và bài đăng ghép kèo mẫu.
+- **Tài khoản Demo** *(tất cả tài khoản Chủ sân đều dùng được giao diện Trang chủ, Đặt sân, Ghép kèo như Khách hàng và có thêm cổng Quản lý sân `/#/admin`)*:
+
+| Vai trò | Email đăng nhập | Mật khẩu giả | Phạm vi & Dữ liệu giả đã seed sẵn |
+|---|---|---:|---|
+| Chủ sân Bách Khoa (`PITCH_OWNER`) | `owner_bk@soccerbooker.vn` | `Demo@123` | Quản lý Cụm 1 (Sân Bách Khoa — 4 sân 7v7, 4 dịch vụ đi kèm, đơn mẫu) + đầy đủ quyền `CLIENT` |
+| Chủ sân 2 (`PITCH_OWNER`) | `owner2@soccerbooker.vn` | `Demo@123` | Quản lý Cụm 2–10 (9 cụm sân Hà Nội còn lại, 11 sân 5/7/11 người, dịch vụ nước uống, đơn mẫu) + đầy đủ quyền `CLIENT` |
+| Khách hàng 1 (`CLIENT`) | `client@soccerbooker.vn` | `Demo@123` | Tài khoản khách đặt sân chính có sẵn lịch sử đơn đặt, đánh giá & bài ghép kèo mẫu |
+| Khách hàng 2 (`CLIENT`) | `client2@soccerbooker.vn` | `Demo@123` | Tài khoản khách thứ hai phục vụ kiểm thử chống trùng lịch real-time & ghép kèo 2 chiều |
 
 **Kịch bản sử dụng (≥ 3 kịch bản):**
 1. **Kịch bản 1 — Tìm sân theo từ khóa & Bản đồ GPS:** Mở `/#/booking` → nhập từ khóa không dấu (`"bach khoa"`, `"my dinh"`) hoặc chuyển sang chế độ Bản đồ GPS → chọn marker sân → bấm *Đặt lịch* để xem 6 khung giờ còn trống.

@@ -1,6 +1,6 @@
 import type { InternalAxiosRequestConfig } from "axios";
 import { AxiosError, AxiosHeaders } from "axios";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { localMockAdapter, resetStaticDemoDatabase } from "../localMockAdapter";
 
 function makeConfig(
@@ -46,8 +46,14 @@ async function expectHttpError(promise: Promise<unknown>, expectedStatus: number
 
 describe("Owner Isolation, FormData Blob Venues, Client 2 & Slot Blocks", () => {
   beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-15T08:00:00.000Z"));
     window.localStorage.clear();
     resetStaticDemoDatabase();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   it("parses FormData with JSON Blob and avatar File on POST and PUT /admin/venues", async () => {

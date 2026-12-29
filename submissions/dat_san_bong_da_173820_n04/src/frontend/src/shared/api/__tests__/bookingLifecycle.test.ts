@@ -45,6 +45,8 @@ async function loginAs(role: "PLAYER" | "ADMIN"): Promise<string> {
 
 describe("Booking Lifecycle via localMockAdapter", () => {
   beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-20T08:00:00.000Z"));
     window.localStorage.clear();
     resetStaticDemoDatabase();
   });

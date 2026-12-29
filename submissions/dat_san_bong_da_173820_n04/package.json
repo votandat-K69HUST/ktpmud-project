@@ -1,0 +1,18 @@
+{
+  "name": "dat_san_bong_da_173820_n04",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Soccer Booker — Hệ thống đặt sân bóng đá trực tuyến & ghép kèo giao hữu (ET3260, Lớp 173820, Nhóm N04)",
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "install:all": "npm --prefix src/frontend install && npm --prefix src/demo_backend install",
+    "dev": "npm --prefix src/frontend run dev",
+    "dev:be": "npm --prefix src/demo_backend run dev",
+    "build": "npm --prefix src/frontend run build",
+    "test": "npm --prefix src/frontend run test -- --pool=threads --maxWorkers=2 && npm --prefix src/demo_backend test",
+    "db:setup": "npm --prefix src/demo_backend run db:setup"
+  }
+}

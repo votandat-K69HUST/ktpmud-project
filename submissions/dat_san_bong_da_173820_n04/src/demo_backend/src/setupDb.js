@@ -24,13 +24,25 @@ function resolveSqlDir() {
   throw new Error(`Could not locate SQL migration directory. Checked: ${candidates.join(", ")}`);
 }
 
-async function runSqlIfExists(pool, dir, filename) {
-  const fullPath = path.join(dir, filename);
+function listMigrations(dir) {
+  return fs
+    .readdirSync(dir)
+    .map((filename) => {
+      const match = filename.match(/^V(\d+)__.*\.sql$/i);
+      if (!match) return null;
+      return { version: Number(match[1]), filename };
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.version - b.version);
+}
+
+async function runSqlMigration(pool, dir, migration) {
+  const fullPath = path.join(dir, migration.filename);
   if (!fs.existsSync(fullPath)) return false;
-  console.log(`Running ${filename}...`);
+  console.log(`[V${migration.version}] Running ${migration.filename}...`);
   const sql = fs.readFileSync(fullPath, "utf8");
   await pool.query(sql);
-  console.log(`${filename} applied!`);
+  console.log(`[V${migration.version}] ${migration.filename} applied!`);
   return true;
 }
 
@@ -39,27 +51,39 @@ async function main() {
   const dbDir = resolveSqlDir();
   console.log("SQL directory:", dbDir);
 
+  const migrations = listMigrations(dbDir);
+  if (migrations.length === 0) {
+    throw new Error(`No V*__*.sql migrations found in ${dbDir}`);
+  }
+  console.log(
+    `Discovered ${migrations.length} migrations: ${migrations.map((m) => `V${m.version}`).join(", ")}`
+  );
+
   console.log("Connecting to PostgreSQL...");
   await pool.query("SELECT 1");
   console.log("Connected!");
 
-  // Check if base schema already initialized (idempotent for Render auto-start)
+  // Check if base schema (V1-V3) already initialized (idempotent for cloud re-runs)
   const { rows: checkRows } = await pool.query(
     `SELECT to_regclass('public.users') AS users_table`
   );
   const alreadyInitialized = Boolean(checkRows[0]?.users_table);
 
+  const baseMigrations = migrations.filter((m) => m.version <= 3);
+  const incrementalMigrations = migrations.filter((m) => m.version >= 4);
+
   if (!alreadyInitialized) {
-    await runSqlIfExists(pool, dbDir, "V1__soccer_booker_demo_schema.sql");
-    await runSqlIfExists(pool, dbDir, "V2__seed_demo_data.sql");
-    await runSqlIfExists(pool, dbDir, "V3__seed_hanoi_pitches_crawled.sql");
+    for (const migration of baseMigrations) {
+      await runSqlMigration(pool, dbDir, migration);
+    }
   } else {
     console.log("Base schema (V1-V3) already initialized; skipping destructive re-seed.");
   }
 
-  // Always run idempotent performance indexes & V5 match_posts
-  await runSqlIfExists(pool, dbDir, "V4__perf_indexes.sql");
-  await runSqlIfExists(pool, dbDir, "V5__match_posts.sql");
+  // Always run all idempotent migrations (V4 through V10+) in numeric order
+  for (const migration of incrementalMigrations) {
+    await runSqlMigration(pool, dbDir, migration);
+  }
 
   const tables = [
     "users",
@@ -67,12 +91,16 @@ async function main() {
     "pitch_complexes",
     "pitches",
     "time_slots",
+    "venue_services",
     "bookings",
+    "booking_services",
     "match_posts",
     "reviews",
   ];
   console.log("\n=== DATABASE TABLE COUNTS ===");
   for (const t of tables) {
+    const { rows: exists } = await pool.query(`SELECT to_regclass($1) AS tbl`, [`public.${t}`]);
+    if (!exists[0]?.tbl) continue;
     const { rows } = await pool.query(`SELECT COUNT(*)::int AS cnt FROM ${t}`);
     console.log(`  ${t.padEnd(22)}: ${rows[0].cnt}`);
   }

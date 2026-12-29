@@ -1,5 +1,6 @@
 import type { InternalAxiosRequestConfig } from "axios";
 import { AxiosHeaders } from "axios";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { localMockAdapter, resetStaticDemoDatabase } from "../localMockAdapter";
 
 function makeConfig(
@@ -24,8 +25,14 @@ function makeConfig(
 
 describe("localMockAdapter (GitHub Pages Zero-DB Engine)", () => {
   beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-20T08:00:00.000Z"));
     window.localStorage.clear();
     resetStaticDemoDatabase();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   it("loads 10 seeded Hanoi complexes and 6 time slots without backend", async () => {
