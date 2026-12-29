@@ -14,7 +14,7 @@
         <mxCell id="tab01_v_4" value="&lt;b style='font-size:15px'&gt;Chủ sân (PITCH_OWNER)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:14px'&gt;Quyền Client + Cổng /#/admin:&lt;br/&gt;duyệt cọc, chốt HĐ, khóa ca, KPI&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;strokeWidth=2;spacing=8;" vertex="1" parent="1">
           <mxGeometry x="40" y="550" width="320" height="135" as="geometry"/>
         </mxCell>
-        <mxCell id="tab01_v_5" value="&lt;b style='font-size:16px'&gt;HỆ THỐNG SOCCER BOOKER&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:14px'&gt;(CS-18 — Nhóm 173820_n04)&lt;/span&gt;&lt;br/&gt;&lt;br/&gt;• 10 cụm sân Hà Nội, 15 sân con&lt;br/&gt;• 6 khung giờ (06:00–22:00) × 7 ngày&lt;br/&gt;• Giữ chỗ 4h chống trùng lịch&lt;br/&gt;• Live DB (Vercel + Neon) &amp; Static SPA" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1D4ED8;strokeColor=#1E40AF;fontColor=#FFFFFF;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;strokeWidth=2.5;spacing=8;" vertex="1" parent="1">
+        <mxCell id="tab01_v_5" value="&lt;b style='font-size:16px'&gt;HỆ THỐNG SOCCER BOOKER&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:14px'&gt;(CS-18 — Nhóm 173820_n04)&lt;/span&gt;&lt;br/&gt;&lt;br/&gt;• 10 cụm sân Hà Nội, 15 sân con&lt;br/&gt;• 6 khung giờ (06:00–22:00) × 7 ngày&lt;br/&gt;• Giữ chỗ 4h chống trùng lịch&lt;br/&gt;• Full-Stack: Vercel + Neon PostgreSQL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1D4ED8;strokeColor=#1E40AF;fontColor=#FFFFFF;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;strokeWidth=2.5;spacing=8;" vertex="1" parent="1">
           <mxGeometry x="680" y="215" width="470" height="290" as="geometry"/>
         </mxCell>
         <mxCell id="tab01_v_6" value="&lt;b style='font-size:15px'&gt;OpenStreetMap / Leaflet&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:14px'&gt;Bản đồ nền &amp;amp; tọa độ GPS&lt;br/&gt;10 cụm sân Hà Nội&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CCFBF1;strokeColor=#0D9488;fontColor=#134E4A;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;strokeWidth=2;spacing=8;" vertex="1" parent="1">
@@ -23,7 +23,7 @@
         <mxCell id="tab01_v_7" value="&lt;b style='font-size:15px'&gt;Ngân hàng (CK thủ công)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:14px'&gt;Chuyển khoản theo STK mẫu;&lt;br/&gt;Chủ sân đối soát thủ công&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;strokeWidth=2;spacing=8;" vertex="1" parent="1">
           <mxGeometry x="1470" y="300" width="330" height="135" as="geometry"/>
         </mxCell>
-        <mxCell id="tab01_v_8" value="&lt;b style='font-size:15px'&gt;Trình duyệt Web (HTTPS)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:14px'&gt;Chạy React SPA, cô lập phiên tab&lt;br/&gt;(sessionStorage / localStorage)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;strokeWidth=2;spacing=8;" vertex="1" parent="1">
+        <mxCell id="tab01_v_8" value="&lt;b style='font-size:15px'&gt;Trình duyệt Web (HTTPS)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:14px'&gt;Chạy React SPA (Vercel)&lt;br/&gt;Cô lập phiên đa tab (sessionStorage)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;strokeWidth=2;spacing=8;" vertex="1" parent="1">
           <mxGeometry x="1470" y="550" width="330" height="135" as="geometry"/>
         </mxCell>
         <mxCell id="tab01_e_9" value="Tra cứu sân, GPS [HTTPS]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontFamily=Arial;fontSize=14;fontColor=#0F172A;labelBackgroundColor=#ffffff;labelBorderColor=#E2E8F0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.22;entryDx=0;entryDy=0;" edge="1" parent="1" source="tab01_v_2" target="tab01_v_5">
@@ -68,69 +68,51 @@
     </mxGraphModel>
   </diagram>
   <diagram id="tab02" name="2. Sơ đồ kiến trúc hệ thống (C4 L2)">
-    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1860" pageHeight="1020" math="0" shadow="0">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="920" math="0" shadow="0">
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
-        <mxCell id="tab02_v_2" value="&lt;b style='font-size:15px'&gt;Người dùng (CLIENT / PITCH_OWNER / Guest)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:14px'&gt;Trình duyệt HTTPS — Cô lập phiên đa tab (sessionStorage)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;fontColor=#1E293B;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;strokeWidth=2;spacing=8;" vertex="1" parent="1">
-          <mxGeometry x="560" y="35" width="740" height="86" as="geometry"/>
+        <mxCell id="tab02_v_2" value="&lt;b style='font-size:15px'&gt;Khách đặt sân (CLIENT / Guest)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:14px'&gt;Trình duyệt HTTPS — Đặt sân 4h,&lt;br/&gt;báo cọc, đánh giá &amp;amp; ghép kèo&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;strokeWidth=2;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="265" y="35" width="370" height="100" as="geometry"/>
         </mxCell>
-        <mxCell id="tab02_v_3" value="&lt;b style='font-size:15px'&gt;Frontend SPA — React 19 + TypeScript 5 + Vite 8 (HashRouter)&lt;/b&gt;&lt;br/&gt;Tailwind CSS v4 • TanStack Query • Zod • Leaflet OSM&lt;br/&gt;&lt;i&gt;Deploy song song: Vercel (Live DB) &amp; GitHub Pages (Static SPA)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;strokeWidth=2;spacing=8;" vertex="1" parent="1">
-          <mxGeometry x="470" y="185" width="920" height="110" as="geometry"/>
+        <mxCell id="tab02_v_3" value="&lt;b style='font-size:15px'&gt;Chủ sân (PITCH_OWNER)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:14px'&gt;Trình duyệt HTTPS — Cổng /#/admin:&lt;br/&gt;duyệt cọc, chốt HĐ, khóa ca &amp;amp; KPI&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;strokeWidth=2;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="695" y="35" width="370" height="100" as="geometry"/>
         </mxCell>
-        <mxCell id="tab02_v_4" value="LIVE FULL-STACK (Vercel + Neon)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#86EFAC;fontColor=#14532D;fontFamily=Arial;fontSize=15;fontStyle=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;strokeWidth=1.8;container=1;collapsible=0;dashed=1;" vertex="1" parent="1">
-          <mxGeometry x="195" y="415" width="790" height="465" as="geometry"/>
+        <mxCell id="tab02_v_4" value="SOCCER BOOKER (Vercel + Neon)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;fontColor=#334155;fontFamily=Arial;fontSize=15;fontStyle=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;strokeWidth=1.8;container=1;collapsible=0;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="200" width="1030" height="680" as="geometry"/>
         </mxCell>
-        <mxCell id="tab02_v_5" value="&lt;b style='font-size:15px'&gt;Express.js 4 Serverless API&lt;/b&gt;&lt;br/&gt;Node.js 20 • Vercel Singapore (sin1)&lt;br/&gt;• JWT + bcrypt • Anti-IDOR (owner_user_id)&lt;br/&gt;• REST /api/v1/* • bookingExpiryJob (4h)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;strokeWidth=2;spacing=8;" vertex="1" parent="tab02_v_4">
-          <mxGeometry x="40" y="65" width="710" height="140" as="geometry"/>
+        <mxCell id="tab02_v_5" value="&lt;b style='font-size:15px'&gt;Frontend SPA — React 19 + TypeScript 5 + Vite 8 (Vercel)&lt;/b&gt;&lt;br/&gt;HashRouter • Tailwind CSS v4 • TanStack React Query • Zod • Leaflet OSM&lt;br/&gt;Cô lập phiên đa tab bằng sessionStorage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;strokeWidth=2;spacing=8;" vertex="1" parent="tab02_v_4">
+          <mxGeometry x="70" y="60" width="890" height="115" as="geometry"/>
         </mxCell>
-        <mxCell id="tab02_v_6" value="&lt;b style='font-size:15px'&gt;Neon PostgreSQL 16 (Singapore, SSL)&lt;/b&gt;&lt;br/&gt;21 bảng cốt lõi (Schema V1–V10)&lt;br/&gt;uq_booking_reserved_slot • Snapshot giá/STK • PITR" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=16;fillColor=#CCFBF1;strokeColor=#0D9488;fontColor=#134E4A;fontFamily=Arial;fontSize=14;strokeWidth=2;spacing=8;" vertex="1" parent="tab02_v_4">
-          <mxGeometry x="85" y="290" width="620" height="140" as="geometry"/>
+        <mxCell id="tab02_v_6" value="&lt;b style='font-size:15px'&gt;Express.js 4 Serverless API (Vercel Singapore sin1)&lt;/b&gt;&lt;br/&gt;Node.js 20 • Auth JWT + bcrypt • RBAC &amp; Anti-IDOR (owner_user_id)&lt;br/&gt;REST API /api/v1/* • bookingExpiryJob (hết hạn giữ chỗ 4h) • OWASP A05" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;strokeWidth=2;spacing=8;" vertex="1" parent="tab02_v_4">
+          <mxGeometry x="70" y="265" width="890" height="130" as="geometry"/>
         </mxCell>
-        <mxCell id="tab02_v_7" value="STATIC SPA (GitHub Pages 24/7)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#FCD34D;fontColor=#78350F;fontFamily=Arial;fontSize=15;fontStyle=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;strokeWidth=1.8;container=1;collapsible=0;dashed=1;" vertex="1" parent="1">
-          <mxGeometry x="1035" y="415" width="780" height="465" as="geometry"/>
+        <mxCell id="tab02_v_7" value="&lt;b style='font-size:15px'&gt;Neon PostgreSQL 16 (Singapore ap-southeast-1, SSL)&lt;/b&gt;&lt;br/&gt;21 bảng cốt lõi (Schema V1–V10) • Partial Unique Index uq_booking_reserved_slot&lt;br/&gt;Snapshot giá sân/dịch vụ/STK • PITR Backup &amp; Branching" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=16;fillColor=#CCFBF1;strokeColor=#0D9488;fontColor=#134E4A;fontFamily=Arial;fontSize=14;strokeWidth=2;spacing=8;" vertex="1" parent="tab02_v_4">
+          <mxGeometry x="115" y="490" width="800" height="150" as="geometry"/>
         </mxCell>
-        <mxCell id="tab02_v_8" value="&lt;b style='font-size:15px'&gt;localMockAdapter.ts&lt;/b&gt;&lt;br/&gt;• Mô phỏng hợp đồng REST API trên trình duyệt&lt;br/&gt;• Chống trùng lịch, giữ chỗ 4h, tách quyền ownerUserId&lt;br/&gt;• Không cần Backend / Docker cục bộ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;strokeWidth=2;spacing=8;" vertex="1" parent="tab02_v_7">
-          <mxGeometry x="35" y="65" width="710" height="140" as="geometry"/>
+        <mxCell id="tab02_v_8" value="&lt;b style='font-size:15px'&gt;OpenStreetMap / Leaflet&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:14px'&gt;Hệ thống bản đồ ngoài:&lt;br/&gt;tải Map Tiles &amp;amp; marker GPS&lt;br/&gt;10 cụm sân Hà Nội&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;strokeWidth=2;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="250" width="350" height="135" as="geometry"/>
         </mxCell>
-        <mxCell id="tab02_v_9" value="&lt;b style='font-size:15px'&gt;Browser localStorage (Synthetic Data)&lt;/b&gt;&lt;br/&gt;10 cụm sân Hà Nội • 15 sân con • 6 ca chuẩn&lt;br/&gt;4 tài khoản demo • Đơn mẫu &amp; Tin ghép kèo" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=16;fillColor=#FFEDD5;strokeColor=#EA580C;fontColor=#7C2D12;fontFamily=Arial;fontSize=14;strokeWidth=2;spacing=8;" vertex="1" parent="tab02_v_7">
-          <mxGeometry x="80" y="290" width="620" height="140" as="geometry"/>
+        <mxCell id="tab02_v_9" value="&lt;b style='font-size:15px'&gt;Ngân hàng ngoài hệ thống&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:14px'&gt;Khách chuyển khoản cọc theo STK mẫu;&lt;br/&gt;Chủ sân đối soát thủ công&lt;br/&gt;(không webhook tự động)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;strokeWidth=2;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="460" width="350" height="140" as="geometry"/>
         </mxCell>
-        <mxCell id="tab02_v_10" value="&lt;b style='font-size:15px'&gt;OpenStreetMap Tile Server (External)&lt;/b&gt; — Bản đồ GPS Hà Nội (Leaflet)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;strokeWidth=1.8;spacing=8;" vertex="1" parent="1">
-          <mxGeometry x="195" y="925" width="1620" height="62" as="geometry"/>
-        </mxCell>
-        <mxCell id="tab02_e_11" value="HTTPS (HashRouter)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A8A;strokeWidth=1.8;endArrow=classic;startArrow=none;fontFamily=Arial;fontSize=14;fontColor=#0F172A;labelBackgroundColor=#ffffff;labelBorderColor=#E2E8F0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tab02_v_2" target="tab02_v_3">
+        <mxCell id="tab02_e_10" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.8;endArrow=classic;startArrow=none;fontFamily=Arial;fontSize=14;fontColor=#0F172A;labelBackgroundColor=#ffffff;labelBorderColor=#E2E8F0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.36;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tab02_v_2" target="tab02_v_5">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="tab02_e_12" value="HTTPS / JWT (VITE_USE_MOCK_DB=false)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=1.8;endArrow=classic;startArrow=none;fontFamily=Arial;fontSize=14;fontColor=#0F172A;labelBackgroundColor=#ffffff;labelBorderColor=#E2E8F0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.74;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tab02_v_3" target="tab02_v_5">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="700" y="355"/>
-              <mxPoint x="760" y="355"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="tab02_e_13" value="pg Pool (SSL, Parameterized SQL)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=1.8;endArrow=classic;startArrow=none;fontFamily=Arial;fontSize=14;fontColor=#0F172A;labelBackgroundColor=#ffffff;labelBorderColor=#E2E8F0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="tab02_v_4" source="tab02_v_5" target="tab02_v_6">
+        <mxCell id="tab02_e_11" value="HTTPS (RBAC)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=1.8;endArrow=classic;startArrow=none;fontFamily=Arial;fontSize=14;fontColor=#0F172A;labelBackgroundColor=#ffffff;labelBorderColor=#E2E8F0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.84;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tab02_v_3" target="tab02_v_5">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="tab02_e_14" value="In-Memory Call (VITE_USE_MOCK_DB=true)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.8;endArrow=classic;startArrow=none;fontFamily=Arial;fontSize=14;fontColor=#0F172A;labelBackgroundColor=#ffffff;labelBorderColor=#E2E8F0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.74;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tab02_v_3" target="tab02_v_8">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="1160" y="355"/>
-              <mxPoint x="1595" y="355"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="tab02_e_15" value="Read / Write JSON State" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#EA580C;strokeWidth=1.8;endArrow=classic;startArrow=none;fontFamily=Arial;fontSize=14;fontColor=#0F172A;labelBackgroundColor=#ffffff;labelBorderColor=#E2E8F0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="tab02_v_7" source="tab02_v_8" target="tab02_v_9">
+        <mxCell id="tab02_e_12" value="HTTPS JSON / Bearer JWT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=1.8;endArrow=classic;startArrow=none;fontFamily=Arial;fontSize=14;fontColor=#0F172A;labelBackgroundColor=#ffffff;labelBorderColor=#E2E8F0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="tab02_v_4" source="tab02_v_5" target="tab02_v_6">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="tab02_e_16" value="Map Tiles (Leaflet)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9333EA;strokeWidth=1.8;endArrow=classic;startArrow=none;fontFamily=Arial;fontSize=14;fontColor=#0F172A;labelBackgroundColor=#ffffff;labelBorderColor=#E2E8F0;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tab02_v_3" target="tab02_v_10">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="95" y="240"/>
-              <mxPoint x="95" y="956"/>
-            </Array>
-          </mxGeometry>
+        <mxCell id="tab02_e_13" value="pg Pool (SSL, Parameterized SQL)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=1.8;endArrow=classic;startArrow=none;fontFamily=Arial;fontSize=14;fontColor=#0F172A;labelBackgroundColor=#ffffff;labelBorderColor=#E2E8F0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="tab02_v_4" source="tab02_v_6" target="tab02_v_7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab02_e_14" value="Map Tiles [HTTPS]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9333EA;strokeWidth=1.8;endArrow=classic;startArrow=none;fontFamily=Arial;fontSize=14;fontColor=#0F172A;labelBackgroundColor=#ffffff;labelBorderColor=#E2E8F0;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tab02_v_5" target="tab02_v_8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab02_e_15" value="STK mẫu &amp; báo cọc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.8;endArrow=classic;startArrow=none;fontFamily=Arial;fontSize=14;fontColor=#0F172A;labelBackgroundColor=#ffffff;labelBorderColor=#E2E8F0;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tab02_v_6" target="tab02_v_9">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
       </root>
     </mxGraphModel>
