@@ -53,7 +53,7 @@ flowchart LR
 
 ### 3.1. Sơ đồ hệ thống (draw.io)
 - Toàn bộ **13 sơ đồ** khớp hệ thống thực tế (1. C4 Level 1, 2. C4 Level 2 Container Full-Stack, 3. FDD, 4. DFD Level 0 & 1, 5. Use Case tổng thể, 6. Use Case Client, 7. Use Case Pitch Owner, 8. ERD PostgreSQL V1–V10, 9. Domain Class, 10. Trạng thái đơn đặt sân, 11–13. Sequence Diagrams cho Đặt sân/Cọc, Ghép kèo/Tương tác, và Lịch/Doanh thu) được hợp nhất trong tệp 13 tab **`Soccer_Booker_N04_All_Diagrams.drawio`**.
-- **Liên kết xem trực tiếp trên web draw.io (công khai, không cần đăng nhập, đủ 13 tab):** https://viewer.diagrams.net/?nav=1&title=Soccer_Booker_N04_All_Diagrams.drawio#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fvotandat-K69HUST%2Fktpmud-project%2Fsubmit%2Fdat_san_bong_da-173820_n04%2Fsubmissions%2Fdat_san_bong_da_173820_n04%2Freport%2FSoccer_Booker_N04_All_Diagrams.drawio
+- **Liên kết xem trực tiếp trên web draw.io (công khai, không cần đăng nhập, đủ 13 tab):** https://app.diagrams.net/?nav=1#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fvotandat-K69HUST%2Fktpmud-project%2Fsubmit%2Fdat_san_bong_da-173820_n04%2Fsubmissions%2Fdat_san_bong_da_173820_n04%2Freport%2FSoccer_Booker_N04_All_Diagrams.drawio
 - **Tệp nguồn `.drawio` trong repo:** [`report/Soccer_Booker_N04_All_Diagrams.drawio`](report/Soccer_Booker_N04_All_Diagrams.drawio)
 
 ## 4. Hướng dẫn cài đặt, chạy và kiểm thử
